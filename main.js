@@ -85,8 +85,8 @@ links.addEventListener('click', (e) => { if (e.target.closest('a')) { toggle.set
 
 // Highlight the section you are reading
 const navLinks = [...links.querySelectorAll('a')];
-// Sections in page order; the ones without a menu link (hero, contact) clear the highlight.
-const spySections = ['.hero', '#what', '#industries', '#brands', '#products', '#services', '#about', '#contact'].map((q) => document.querySelector(q));
+// Sections in page order; the ones without a menu link (hero, clients, contact) clear the highlight.
+const spySections = ['.hero', '#what', '#industries', '#brands', '#products', '#services', '#about', '#clients', '#contact'].map((q) => document.querySelector(q));
 let spyQueued = false;
 function updateSpy() {
   spyQueued = false;
@@ -573,5 +573,44 @@ syncQuote();
       setTimeout(countUp, 500);
       setTimeout(() => root.classList.remove('is-revealing'), 900);
     });
+  }
+}
+
+// Client testimonials: rotate the featured quote; the list shows progress and lets you pick
+{
+  const root = document.querySelector('[data-voices]');
+  if (root) {
+    const slides = [...root.querySelectorAll('.voice')];
+    const picks = [...root.querySelectorAll('.pick')];
+    const live = root.querySelector('.voices__slides');
+    const pauseBtn = root.querySelector('[data-voices-pause]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    root.classList.add('voices--live');
+    if (still) root.classList.add('voices--still'); else pauseBtn.hidden = false;
+
+    const show = (i, byUser) => {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle('is-active', n === current));
+      picks.forEach((p, n) => {
+        p.classList.toggle('is-active', n === current);
+        p.setAttribute('aria-pressed', String(n === current));
+      });
+      // Announce only changes the visitor asked for, not the automatic ones
+      live.setAttribute('aria-live', byUser ? 'polite' : 'off');
+    };
+
+    picks.forEach((p, n) => p.addEventListener('click', () => show(n, true)));
+    // The progress bar's own animation is the timer, so hover and pause stop it exactly
+    if (!still) {
+      root.addEventListener('animationend', (e) => {
+        if (e.animationName === 'voice-progress') show(current + 1, false);
+      });
+      pauseBtn.addEventListener('click', () => {
+        const paused = root.classList.toggle('voices--paused');
+        pauseBtn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the rotating testimonials');
+      });
+      new IntersectionObserver(([e]) => root.classList.toggle('voices--offscreen', !e.isIntersecting), { threshold: .25 }).observe(root);
+    }
   }
 }
