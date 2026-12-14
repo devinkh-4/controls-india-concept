@@ -541,3 +541,37 @@ syncQuote();
     });
   }
 }
+
+// Loading intro: waits for the hero photo (at least 1.4s, never more than 3.5s), then lifts
+{
+  const root = document.documentElement;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const countUp = () => {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const end = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      el.setAttribute('aria-label', end.toLocaleString('en-IN') + suffix);
+      const tick = (now) => {
+        const p = Math.min(1, (now - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * eased).toLocaleString('en-IN') + (p === 1 ? suffix : '');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+  if (root.classList.contains('is-loading')) {
+    try { sessionStorage.setItem('ci-intro', '1'); } catch (e) {}
+    document.querySelectorAll('[data-count]').forEach((el) => { el.textContent = '0'; });
+    const img = document.querySelector('.hero__img');
+    const loaded = new Promise((r) => {
+      if (!img || (img.complete && img.naturalWidth)) return r();
+      img.addEventListener('load', r, { once: true });
+      img.addEventListener('error', r, { once: true });
+    });
+    Promise.race([Promise.all([loaded, wait(1400)]), wait(3500)]).then(() => {
+      root.classList.add('is-revealing');
+      root.classList.remove('is-loading');
+      setTimeout(countUp, 500);
+      setTimeout(() => root.classList.remove('is-revealing'), 900);
+    });
+  }
+}

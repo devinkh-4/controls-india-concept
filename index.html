@@ -6,10 +6,22 @@
 <title>Controls India website (design concept)</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Authorised partner for Megger, Yaskawa, Testo, HIOKI, Securiton, Nidec KDS, Thales and more. We supply genuine equipment, run field services and support it from Ahmedabad, since 1984.">
+<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('ci-intro')||location.hash)return;document.documentElement.classList.add('is-loading')}catch(e){}})()</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="loader" aria-hidden="true">
+  <div class="loader__brand">
+    <svg class="loader__mark" viewBox="0 0 44 44">
+      <rect class="loader__tile" x="1" y="1" width="42" height="42" rx="9"/>
+      <path class="loader__arc" d="M30 14.5a10 10 0 1 0 0 15" pathLength="1"/>
+      <path class="loader__bar" d="M30 22h-7" pathLength="1"/>
+    </svg>
+    <p class="loader__word">Controls India<span>Ahmedabad, since 1984</span></p>
+  </div>
+  <div class="loader__scale"><span class="loader__fill"></span></div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <aside class="concept" data-concept aria-label="About this page">
   <p><strong>Design concept for review.</strong> This is not the official Controls India website, and the quote form does not send anything. <a href="https://controlsindia.asia/" rel="noopener">Visit controlsindia.asia</a></p>
@@ -71,8 +83,8 @@
   <div class="readout" aria-label="Controls India in numbers">
     <div class="shell readout__row">
       <dl class="readout__item"><dt>Serving industry since</dt><dd>1984</dd></dl>
-      <dl class="readout__item"><dt>Global principals</dt><dd>15</dd></dl>
-      <dl class="readout__item"><dt>Clients served</dt><dd>3,500+</dd></dl>
+      <dl class="readout__item"><dt>Global principals</dt><dd data-count="15">15</dd></dl>
+      <dl class="readout__item"><dt>Clients served</dt><dd data-count="3500" data-suffix="+">3,500+</dd></dl>
       <dl class="readout__item"><dt>Drive repair support</dt><dd>24×7</dd></dl>
     </div>
   </div>

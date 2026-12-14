@@ -730,3 +730,33 @@ p, li, dd { text-wrap: pretty; }
 .concept button { flex: none; width: 32px; height: 32px; margin: -.3rem -.3rem 0 0; border: 0; border-radius: 50%; background: var(--mist); color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer; }
 .concept button:hover { background: var(--line); }
 @media (max-width: 640px) { .concept { left: .6rem; right: .6rem; max-width: none; bottom: 76px; font-size: .9rem; } }
+
+/* ---------- Loading intro ----------
+   Plays once per visit: the mark draws, a measuring scale fills, then the panel lifts
+   and the headline rises underneath it. */
+.loader { display: none; }
+.is-loading .loader, .is-revealing .loader { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.25rem; background: var(--ink); color: #fff; }
+.is-loading body { overflow: hidden; }
+.is-revealing .loader { animation: loader-lift .85s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes loader-lift { to { transform: translateY(-100%); } }
+
+.loader__brand { display: flex; align-items: center; gap: 1rem; }
+.loader__mark { width: 72px; height: 72px; overflow: visible; }
+.loader__tile { fill: rgba(255,255,255,.06); stroke: rgba(255,255,255,.35); stroke-width: 1; opacity: 0; animation: fade .5s .05s ease forwards; }
+.loader__arc, .loader__bar { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.loader__arc { stroke: var(--sky); animation: loader-draw .8s .15s cubic-bezier(.6, 0, .2, 1) forwards; }
+.loader__bar { stroke: var(--signal); animation: loader-draw .35s .8s ease-out forwards; }
+@keyframes loader-draw { to { stroke-dashoffset: 0; } }
+.loader__word { margin: 0; font: 700 1.6rem/1.1 var(--display); letter-spacing: -0.02em; opacity: 0; transform: translateX(-8px); animation: loader-in .6s .45s var(--ease) forwards; }
+.loader__word span { display: block; margin-top: .3rem; font: 500 .95rem var(--body); letter-spacing: 0; color: var(--on-dark-2); }
+@keyframes loader-in { to { opacity: 1; transform: none; } }
+
+/* A ruler with major and minor ticks; the yellow fill sweeps along it like a reading */
+.loader__scale { position: relative; width: min(280px, 70vw); height: 12px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,.45) 0 1px, transparent 1px 28px) 0 0 / 100% 12px no-repeat,
+  repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 1px, transparent 1px 7px) 0 100% / 100% 6px no-repeat; }
+.loader__fill { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); animation: loader-fill 1.15s .2s cubic-bezier(.5, 0, .2, 1) forwards; }
+@keyframes loader-fill { 70% { transform: scaleX(.86); } to { transform: scaleX(1); } }
+
+/* Hold the hero's own entrance until the panel starts to lift */
+.is-loading .hero__img, .is-loading .hero__title .line > span, .is-loading .hero__lede, .is-loading .hero__cta { animation-play-state: paused; }
